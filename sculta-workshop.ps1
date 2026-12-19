@@ -69,6 +69,16 @@ function Open-ModelsFolder {
     Start-Process explorer.exe $modelsDir
 }
 
+function Open-SpitDemo {
+    $demo = Join-Path $modelsDir 'dafengjiang-spit-3D.html'
+    if (Test-Path $demo) {
+        Write-Host '  正在浏览器打开: 大风江沙嘴 3D 互动演示...' -ForegroundColor Yellow
+        Start-Process $demo
+    } else {
+        Write-Host '  未找到演示文件 models\dafengjiang-spit-3D.html' -ForegroundColor Red
+    }
+}
+
 function Show-Spec {
     & sculta spec
 }
@@ -96,7 +106,8 @@ while ($true) {
     Write-Host '  [1] 新建 / 编辑模型   (生成 GLB + 渲染图 + 图纸)'
     Write-Host '  [2] 打开模型文件夹'
     Write-Host '  [3] 查看语言手册'
-    Write-Host '  [4] 同步到 GitHub'
+    Write-Host '  [4] 演示: 大风江沙嘴 3D 互动 (第19题)'
+    Write-Host '  [5] 同步到 GitHub'
     Write-Host '  [0] 退出'
     Write-Host ''
     $choice = Read-Host '请选择'
@@ -104,7 +115,8 @@ while ($true) {
         '1' { Invoke-NewModel }
         '2' { Open-ModelsFolder }
         '3' { Show-Spec }
-        '4' { Invoke-Sync }
+        '4' { Open-SpitDemo }
+        '5' { Invoke-Sync }
         '0' { exit }
     }
     if ($choice -ne '0') {
