@@ -12,7 +12,7 @@
 |---|---|---|
 | **v2 动态版（主展示版）** | https://37qunkymf2n3bu5k80u.traesite.cn | 连续地形 + 时间轴 + 四阶段 + 可选萎缩对比；任何人可访问 |
 | v1 · Sculta Mode | https://37qum4p2g1xaxkavw33.traesite.cn | 静态 CAD 柱体 / 图 6b 采样分区原型，原样归档保留 |
-| **GitHub Pages**（占位） | https://a15580756-dev.github.io/sculta-models/ | 在仓库 **Settings → Pages** 选择 `main` 分支 `/ (root)` 后生效；入口即根目录 `index.html`（v2） |
+| **GitHub Pages**（占位） | https://a15580756-dev.github.io/sculta-models/ | 仓库设为公开后，在 **Settings → Pages** 选择 `master`（默认分支）`/ (root)` 即可生效；入口即根目录 `index.html`（v2） |
 
 > 仓库地址：https://github.com/a15580756-dev/sculta-models
 
@@ -86,9 +86,10 @@
 
 ### 1. GitHub Pages 在线访问
 
-1. 打开仓库 **Settings → Pages**；
-2. Source 选择 `main` 分支，目录选择 `/ (root)`；
-3. 保存后访问 `https://a15580756-dev.github.io/sculta-models/`（根目录 `index.html` 即 v2 主展示页）。
+1. 确保仓库为**公开（Public）**；
+2. 打开仓库 **Settings → Pages**；
+3. Source 选择 `master` 分支（本仓库默认分支），目录选择 `/ (root)`；
+4. 保存后访问 `https://a15580756-dev.github.io/sculta-models/`（根目录 `index.html` 即 v2 主展示页）。
 
 ### 2. 本地静态服务器
 
