@@ -115,7 +115,7 @@
     </div>
     <div class="head-right">
       <span>Three.js 连续地形 · 单文件离线运行</span>
-      <a href="../versions/v1-sculta-mode/dafengjiang-spit-3D.html" target="_blank">查看 v1 · Sculta Mode 归档</a>
+      <a id="v1ArchiveLink" href="versions/v1-sculta-mode/dafengjiang-spit-3D.html" target="_blank" rel="noopener">查看 v1 · Sculta Mode 归档</a>
     </div>
   </header>
   <main>
@@ -1211,6 +1211,15 @@
 <script>
 (function(){
   'use strict';
+
+  // 自适应 v1 归档链接：根目录 index.html 用 versions/…，models/ 下的页面用 ../versions/…
+  (function(){
+    var link = document.getElementById('v1ArchiveLink');
+    if (!link) return;
+    var path = window.location.pathname.replace(/\\/g, '/');
+    var prefix = /\/models\//.test(path) ? '../' : '';
+    link.setAttribute('href', prefix + 'versions/v1-sculta-mode/dafengjiang-spit-3D.html');
+  })();
 
   // ============================================================
   //  1. 基础工具 / 坐标系统
