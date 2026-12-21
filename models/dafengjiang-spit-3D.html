@@ -22,6 +22,9 @@
   .head-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;font-size:12px;color:#6f8fa5;white-space:nowrap;padding-bottom:2px;}
   .head-right a{color:#8fd8f5;text-decoration:none;border-bottom:1px dashed rgba(143,216,245,.45);}
   .head-right a:hover{color:#fff;}
+  .v1-mobile-link{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:9px 16px;min-height:40px;border:1px solid rgba(255,190,80,.45);border-radius:999px;background:linear-gradient(135deg, rgba(70,48,16,.55), rgba(30,60,84,.55));color:#ffcf7a;font-size:13px;font-weight:600;line-height:1;text-decoration:none;position:relative;z-index:5;transition:.2s;-webkit-tap-highlight-color:transparent;}
+  .v1-mobile-link:hover{color:#fff;border-color:rgba(255,205,130,.8);background:linear-gradient(135deg, rgba(110,76,26,.6), rgba(40,80,110,.6));}
+  .v1-mobile-link:active{transform:translateY(1px);}
   main{flex:1;min-height:0;display:flex;}
   #stage{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 12px 12px 18px;}
   #stageTabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;align-items:center;}
@@ -112,6 +115,7 @@
       <span class="tag">高三地理 · 第 19 题（2） · 6 分</span>
       <h1>大风江沙嘴的形成过程 · 动态 3D 沙盘</h1>
       <p class="sub">v2 动态演化版 · 连续高度场地形 · 拖动旋转 / 滚轮缩放 / 右键平移 · 拖动时间轴看沙嘴从无到有</p>
+      <a id="v1ArchiveMobileLink" class="v1-mobile-link" href="versions/v1-sculta-mode/dafengjiang-spit-3D.html" target="_blank" rel="noopener">查看 v1 · Sculta Mode 静态归档</a>
     </div>
     <div class="head-right">
       <span>Three.js 连续地形 · 单文件离线运行</span>
@@ -1212,13 +1216,14 @@
 (function(){
   'use strict';
 
-  // 自适应 v1 归档链接：根目录 index.html 用 versions/…，models/ 下的页面用 ../versions/…
+  // 自适应 v1 归档链接：根目录 index.html 用 versions/…，models/ 下的页面用 ../versions/…（GitHub Pages 子路径 /sculta-models/ 下同样成立）
   (function(){
-    var link = document.getElementById('v1ArchiveLink');
-    if (!link) return;
     var path = window.location.pathname.replace(/\\/g, '/');
     var prefix = /\/models\//.test(path) ? '../' : '';
-    link.setAttribute('href', prefix + 'versions/v1-sculta-mode/dafengjiang-spit-3D.html');
+    ['v1ArchiveLink', 'v1ArchiveMobileLink'].forEach(function(id){
+      var link = document.getElementById(id);
+      if (link) link.setAttribute('href', prefix + 'versions/v1-sculta-mode/dafengjiang-spit-3D.html');
+    });
   })();
 
   // ============================================================
